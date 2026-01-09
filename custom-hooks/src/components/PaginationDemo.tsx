@@ -18,7 +18,9 @@ const PaginationDemo = () => {
       canNextPage,
       canPrevPage,
     } = usePagination({ totalItems, itemsPerPage: 10 });
-    
+
+    const currentItems = items.slice(startIndex, endIndex + 1);
+
  }
 
 export default PaginationDemo;

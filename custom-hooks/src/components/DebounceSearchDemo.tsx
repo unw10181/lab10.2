@@ -14,5 +14,9 @@ const DebounceSearchDemo = () => {
       console.log(`Searching for: ${debouncedSearch}`);
     }
   }, [debouncedSearch]);
+
+  return (
+    
+  );
 };
 export default DebounceSearchDemo;

@@ -21,6 +21,11 @@ const PaginationDemo = () => {
 
     const currentItems = items.slice(startIndex, endIndex + 1);
 
+    return (
+        
+    );
+
+
  }
 
 export default PaginationDemo;

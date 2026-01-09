@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useEffect } from "react";
 
 interface UsePaginationProps {
   totalItems: number;
@@ -13,30 +13,25 @@ export const usePagination = ({
 }: UsePaginationProps) => {
   const totalPages = Math.max(1, Math.ceil(totalItems / itemsPerPage));
 
-  const [currentPage, setCurrentPage] = useState<number>(
-    Math.min(Math.max(initialPage, 1), totalPages)
-  );
+  const [currentPage, setCurrentPage] = useState(initialPage);
 
-  const startIndex = (currentPage - 1) * itemsPerPage;
-  const endIndex = Math.min(startIndex + itemsPerPage - 1, totalItems - 1);
+  // 🔧 Keep page in bounds when totalItems changes
+  useEffect(() => {
+    if (currentPage > totalPages) {
+      setCurrentPage(totalPages);
+    }
+    if (currentPage < 1) {
+      setCurrentPage(1);
+    }
+  }, [currentPage, totalPages]);
+
+  const startIndex = totalItems === 0 ? 0 : (currentPage - 1) * itemsPerPage;
+  const endIndex =
+    totalItems === 0
+      ? -1
+      : Math.min(startIndex + itemsPerPage - 1, totalItems - 1);
 
   const itemsOnCurrentPage = totalItems === 0 ? 0 : endIndex - startIndex + 1;
-
-  const canPrevPage = currentPage > 1;
-  const canNextPage = currentPage < totalPages;
-
-  const setPage = (pageNumber: number) => {
-    const page = Math.min(Math.max(pageNumber, 1), totalPages);
-    setCurrentPage(page);
-  };
-
-  const nextPage = () => {
-    if (canNextPage) setCurrentPage((prev) => prev + 1);
-  };
-
-  const prevPage = () => {
-    if (canPrevPage) setCurrentPage((prev) => prev - 1);
-  };
 
   return {
     currentPage,
@@ -44,10 +39,10 @@ export const usePagination = ({
     startIndex,
     endIndex,
     itemsOnCurrentPage,
-    setPage,
-    nextPage,
-    prevPage,
-    canNextPage,
-    canPrevPage,
+    setPage: setCurrentPage,
+    nextPage: () => setCurrentPage((p) => Math.min(p + 1, totalPages)),
+    prevPage: () => setCurrentPage((p) => Math.max(p - 1, 1)),
+    canNextPage: currentPage < totalPages,
+    canPrevPage: currentPage > 1,
   };
 };

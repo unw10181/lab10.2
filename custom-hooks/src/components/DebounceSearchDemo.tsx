@@ -3,7 +3,7 @@ import { useDebounce } from "../hooks/useDebounce";
 import "../styles/styles.css";
 
 const DebounceSearchDemo = () => {
-  const DebounceSearchDemo = () => {
+  
     const [search, setSearch] = useState("");
     const [delay, setDelay] = useState(500);
 
@@ -13,7 +13,7 @@ const DebounceSearchDemo = () => {
       if (debouncedSearch) {
         console.log(`Searching for: ${debouncedSearch}`);
       }
-    }, [debouncedSearch]);
+    }, [debouncedSearch]); 
 
     return (
       <div className="demo-container">
@@ -51,5 +51,5 @@ const DebounceSearchDemo = () => {
       </div>
     );
   };
-};
+
 export default DebounceSearchDemo;

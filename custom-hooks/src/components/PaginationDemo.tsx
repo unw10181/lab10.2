@@ -1,5 +1,6 @@
 import { usePagination } from "../hooks/usePagination";
-import "../styles/demo.css";
+import "../styles/styles.css";
+
 
 const PaginationDemo = () => { }
 
